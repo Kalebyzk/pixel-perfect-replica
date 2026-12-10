@@ -61,7 +61,10 @@ function Index() {
       <section id="inicio" className="hero">
         <div className="hero-art" aria-hidden="true">
           <span className="hero-art-orbit"/>
+          <span className="hero-art-orbit hero-art-orbit-secondary"/>
           <span className="hero-art-leaf"/>
+          <span className="hero-art-glint"/>
+          <span className="hero-art-dust"/>
         </div>
         <div className="hero-shade"/>
         <div className="particles" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i}/>)}</div>
