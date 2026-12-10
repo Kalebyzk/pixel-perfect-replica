@@ -37,9 +37,33 @@ function Index() {
   useEffect(() => {
     const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } }), { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-    const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); }), { rootMargin: '-15% 0px -60% 0px' });
-    document.querySelectorAll('section[id]').forEach(el => sectionObserver.observe(el));
-    return () => { revealObserver.disconnect(); sectionObserver.disconnect(); };
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'));
+    let scrollTick = 0;
+    const updateActiveSection = () => {
+      scrollTick = 0;
+      const markerLine = window.scrollY + document.querySelector('.site-header')!.getBoundingClientRect().height + 36;
+      let current = sections[0]?.id ?? 'inicio';
+      for (const section of sections) {
+        if (section.offsetTop <= markerLine) current = section.id;
+        else break;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = sections[sections.length - 1]?.id ?? current;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!scrollTick) scrollTick = window.requestAnimationFrame(updateActiveSection);
+    };
+    updateActiveSection();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    return () => {
+      revealObserver.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', updateActiveSection);
+      if (scrollTick) window.cancelAnimationFrame(scrollTick);
+    };
   }, []);
   useEffect(() => {
     if (!menuOpen) return;
