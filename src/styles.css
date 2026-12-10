@@ -114,10 +114,6 @@ img{display:block;max-width:100%}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--
 .desktop-nav a:hover{color:var(--champagne);text-shadow:0 0 15px #c6a56855}
 .floating-whatsapp:hover>svg{transform:translateY(-4px) scale(1.04);box-shadow:0 8px 30px #c6a56855}
 
-.product-neck{width:47px}.product-front{top:25%;height:58%}.product-brand{font-size:8px}.product-name{font-size:19px}.product-caption{top:calc(50% + 158px);transform:translateX(-18%)}.product-caption b{font-size:7px}.product-caption small{font-size:5px}.product-backlight{width:300px;transform:translate(20%,0)}}
-@media(prefers-reduced-motion:reduce){.product-bottle{animation:none}}
-
-
 /* Interações sutis — MAISSON HAIR */
 .service-card,.step,.home-detail,.contact-details>div{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .4s}
 .service-card:hover{transform:translateY(-7px);border-color:var(--champagne);box-shadow:0 18px 42px #0008,0 0 24px #c6a56812}
