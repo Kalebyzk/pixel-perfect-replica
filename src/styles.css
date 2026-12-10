@@ -97,30 +97,6 @@ img{display:block;max-width:100%}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--
 @media(max-width:640px){.hero-art{width:100%;opacity:.62}.hero-art-bottle{right:27%;width:82px;height:245px}.hero-art-bottle:before{left:23px;width:36px}.hero-art-orbit{right:2%}.hero-art-leaf{right:2%;width:120px;height:230px}.about-placeholder{aspect-ratio:4/3.7}.gallery-placeholder,.gallery-placeholder:nth-child(2){aspect-ratio:4/4.5;height:auto}}
 
 
-/* Produto-conceito MAISSON HAIR — mockup editorial em CSS */
-.hero-art{isolation:isolate}
-.hero-art-bottle{display:none}
-.hero-product{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.product-backlight{position:absolute;width:min(36vw,470px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#c7a66a30 0%,#a17a3d14 38%,transparent 70%);filter:blur(12px);transform:translate(7%,2%)}
-.product-bottle{position:relative;width:clamp(150px,16vw,218px);height:clamp(310px,34vw,430px);border-radius:34px 34px 27px 27px;transform:translate(5%,2%) rotate(2deg);background:linear-gradient(90deg,#100e0b 0%,#30271a 9%,#80683f 19%,#c3a66e 23%,#675331 29%,#17130e 43%,#0b0a08 66%,#4b3b24 83%,#b99a5c 91%,#17130e 100%);border:1px solid #d2b779a6;box-shadow:26px 38px 75px #000c, inset 8px 0 16px #e9d39a35,inset -8px 0 20px #000b,0 0 55px #b18c4b22;animation:productFloat 7s ease-in-out infinite}
-.product-bottle:before{content:"";position:absolute;inset:8px 9px 9px;border-radius:27px 27px 21px 21px;border:1px solid #f0dca34a;background:linear-gradient(105deg,#ffffff16 0%,transparent 13%,transparent 70%,#f6d99b16 85%,transparent 100%);pointer-events:none}
-.product-cap{position:absolute;z-index:2;left:50%;top:-53px;transform:translateX(-50%);width:76px;height:57px;border:1px solid #c8aa6e;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#17130d,#b09258 18%,#4a3920 38%,#c4a66a 58%,#21190f 100%);box-shadow:0 7px 12px #0009,inset 0 1px 1px #f5dfad88}
-.product-cap:after{content:"";position:absolute;left:5px;right:5px;bottom:7px;height:2px;background:#e5cc8a55}
-.product-neck{position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:57px;height:15px;background:linear-gradient(90deg,#17130d,#b99b62,#3c2e1b);border:1px solid #9b7b45}
-.product-shoulder{position:absolute;left:8%;right:8%;top:12px;height:34px;border-radius:45% 45% 8px 8px;background:linear-gradient(90deg,#1a150f,#92774a 22%,#241d13 48%,#a88b55 80%,#17130d)}
-.product-front{position:absolute;top:25%;left:9%;right:9%;height:58%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:13px 8px;color:#d9c18b;text-align:center;background:linear-gradient(145deg,#17140fef,#090908f5 72%);border:1px solid #c5a568a8;box-shadow:0 7px 22px #0009,inset 0 0 18px #c5a56818}
-.product-brand{font:600 10px var(--font-sans);letter-spacing:2.4px;white-space:nowrap}
-.product-brand i{font-style:normal;font-weight:300;letter-spacing:3px}
-.product-rule{width:34px;height:1px;background:linear-gradient(90deg,transparent,#d7bd80,transparent);margin:14px 0}
-.product-name{font:500 clamp(19px,2.2vw,27px)/.92 var(--font-serif);letter-spacing:1.2px}
-.product-description{font:500 7px var(--font-sans);letter-spacing:2px;margin-top:13px;color:#bfa36b}
-.product-seal{font:6px/1.6 var(--font-sans);letter-spacing:1.7px;margin-top:17px;color:#9f895d}
-.product-volume{font:7px var(--font-sans);letter-spacing:1.5px;margin-top:12px;color:#d8c18b}
-.product-reflection{position:absolute;inset:3px auto 3px 14px;width:12%;border-radius:50%;background:linear-gradient(90deg,#fff2,transparent);filter:blur(5px);opacity:.55}
-.product-caption{position:absolute;top:calc(50% + clamp(190px,19vw,235px));left:50%;transform:translateX(-43%);display:grid;gap:7px;text-align:center;white-space:nowrap;color:#d4bd87}
-.product-caption b{font:500 8px var(--font-sans);letter-spacing:3px}
-.product-caption small{font:6px var(--font-sans);letter-spacing:1.8px;color:#a99775}
-@keyframes productFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
 .about-placeholder,.gallery-placeholder{transition:transform .55s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .45s}
 .about-placeholder:hover{transform:translateY(-7px);border-color:var(--champagne);box-shadow:0 20px 55px #0008,0 0 30px #b99b5e12}
 .about-placeholder .placeholder-mark,.gallery-placeholder .placeholder-mark{transition:transform .65s cubic-bezier(.2,.7,.2,1),color .45s,text-shadow .45s}
@@ -137,6 +113,15 @@ img{display:block;max-width:100%}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--
 .desktop-nav a{transition:color .25s,text-shadow .25s}
 .desktop-nav a:hover{color:var(--champagne);text-shadow:0 0 15px #c6a56855}
 .floating-whatsapp:hover>svg{transform:translateY(-4px) scale(1.04);box-shadow:0 8px 30px #c6a56855}
-@media(max-width:960px){.product-bottle{width:clamp(145px,25vw,190px);height:clamp(295px,45vw,370px);transform:translate(18%,5%) rotate(2deg)}.product-caption{top:calc(50% + 205px);transform:translateX(-25%)}}
-@media(max-width:640px){.hero-art{opacity:.78}.product-bottle{width:142px;height:290px;transform:translate(31%,4%) rotate(2deg)}.product-cap{width:60px;height:47px;top:-44px}.product-neck{width:47px}.product-front{top:25%;height:58%}.product-brand{font-size:8px}.product-name{font-size:19px}.product-caption{top:calc(50% + 158px);transform:translateX(-18%)}.product-caption b{font-size:7px}.product-caption small{font-size:5px}.product-backlight{width:300px;transform:translate(20%,0)}}
+
+.product-neck{width:47px}.product-front{top:25%;height:58%}.product-brand{font-size:8px}.product-name{font-size:19px}.product-caption{top:calc(50% + 158px);transform:translateX(-18%)}.product-caption b{font-size:7px}.product-caption small{font-size:5px}.product-backlight{width:300px;transform:translate(20%,0)}}
 @media(prefers-reduced-motion:reduce){.product-bottle{animation:none}}
+
+
+/* Interações sutis — MAISSON HAIR */
+.service-card,.step,.home-detail,.contact-details>div{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .4s}
+.service-card:hover{transform:translateY(-7px);border-color:var(--champagne);box-shadow:0 18px 42px #0008,0 0 24px #c6a56812}
+.step:hover{transform:translateY(-4px)}
+.booking-button,.service-booking,.text-link,.floating-whatsapp{transition:transform .28s ease,box-shadow .3s ease,background-color .3s ease}
+.booking-button:hover,.service-booking:hover{transform:translateY(-2px);box-shadow:0 9px 24px #c6a5682b}
+@media(prefers-reduced-motion:reduce){.service-card,.step,.home-detail,.contact-details>div,.booking-button,.service-booking,.text-link,.floating-whatsapp{transition:none}}
