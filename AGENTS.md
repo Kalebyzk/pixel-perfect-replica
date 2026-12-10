@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep the institutional experience in the index route with section anchors because the brief explicitly requires a single scrolling page.
+- Keep service data, opening hours and WhatsApp URL generation in a shared browser-safe module so presentation and business-rule tests use the same source.
+- Store uploaded and downloaded media as asset pointers, and keep editable gallery entries separate from the empty reviews presentation to support future content updates without inventing testimonials.
+- Define the visual system and reduced-motion behavior in the global stylesheet and use shared Button variants for calls to action.
