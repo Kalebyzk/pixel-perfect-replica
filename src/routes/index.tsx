@@ -74,7 +74,7 @@ function Index() {
           <p className="hero-enter">Cuidado, beleza e atenção em cada detalhe.<br className="desktop-break"/> Experimente um atendimento pensado<br className="desktop-break"/> especialmente para você.</p>
           <div className="hero-actions hero-enter"><Booking/><Button asChild variant="elegant" className="booking-button"><a href="#servicos">Conhecer nossos serviços<ArrowUpRight/></a></Button></div>
           <div className="hero-location hero-enter"><MapPin size={15}/><span>Atendimento domiciliar · Cotia e região</span></div>
-        </div><div className="hero-signature"><img src={logo.url} alt="MAISSON HAIR"/><small>A beleza está nos detalhes.</small></div></div>
+        </div></div>
         <a className="scroll-indicator" href="#sobre"><span>DESCUBRA SEU MOMENTO</span><ArrowDown size={16}/></a>
       </section>
 
