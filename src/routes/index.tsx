@@ -59,7 +59,28 @@ function Index() {
 
     <main>
       <section id="inicio" className="hero">
-        <div className="hero-art" aria-hidden="true"><span className="hero-art-orbit"/><span className="hero-art-bottle"/><span className="hero-art-leaf"/></div>
+        <div className="hero-art" aria-hidden="true">
+          <span className="hero-art-orbit"/>
+          <div className="hero-product">
+            <span className="product-backlight"/>
+            <div className="product-bottle">
+              <span className="product-cap"/>
+              <span className="product-neck"/>
+              <span className="product-shoulder"/>
+              <span className="product-front">
+                <span className="product-brand">MAISSON <i>HAIR</i></span>
+                <span className="product-rule"/>
+                <span className="product-name">SÉRUM<br/>NUTRITIVO</span>
+                <span className="product-description">ÓLEO CAPILAR</span>
+                <span className="product-seal">ESSENCE<br/>COLLECTION</span>
+                <span className="product-volume">60 ml</span>
+              </span>
+              <span className="product-reflection"/>
+            </div>
+            <span className="product-caption"><b>ESSENCE COLLECTION</b><small>RITUAL DE CUIDADO · MAISSON HAIR</small></span>
+          </div>
+          <span className="hero-art-leaf"/>
+        </div>
         <div className="hero-shade"/>
         <div className="particles" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i}/>)}</div>
         <div className="hero-inner"><div className="hero-content">
