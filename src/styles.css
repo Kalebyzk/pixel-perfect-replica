@@ -121,3 +121,24 @@ img{display:block;max-width:100%}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--
 .booking-button,.service-booking,.text-link,.floating-whatsapp{transition:transform .28s ease,box-shadow .3s ease,background-color .3s ease}
 .booking-button:hover,.service-booking:hover{transform:translateY(-2px);box-shadow:0 9px 24px #c6a5682b}
 @media(prefers-reduced-motion:reduce){.service-card,.step,.home-detail,.contact-details>div,.booking-button,.service-booking,.text-link,.floating-whatsapp{transition:none}}
+
+
+/* Hero vivo e leve: formas abstratas, luz e movimento em CSS */
+.hero-art{isolation:isolate;background:radial-gradient(ellipse at 70% 48%,#8e70402b 0%,transparent 38%),radial-gradient(ellipse at 82% 70%,#c6a56812 0%,transparent 34%),linear-gradient(135deg,#171513 0%,#090909 54%,#211a12 100%)}
+.hero-art-orbit{animation:orbitDrift 26s ease-in-out infinite;will-change:transform}
+.hero-art-orbit-secondary{width:29vw;height:29vw;min-width:210px;min-height:210px;max-width:430px;max-height:430px;right:17%;border-color:#d2b77930;animation:orbitReverse 34s linear infinite}
+.hero-art-leaf{animation:leafSway 12s ease-in-out infinite;transform-origin:70% 55%}
+.hero-art-glint{position:absolute;width:clamp(100px,18vw,230px);height:clamp(100px,18vw,230px);right:27%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#d7bd7b20 0%,#c6a5680c 34%,transparent 70%);filter:blur(5px);animation:glowPulse 7s ease-in-out infinite}
+.hero-art-dust{position:absolute;inset:0;opacity:.6;background-image:radial-gradient(circle,#e2c987 0 1px,transparent 1.8px),radial-gradient(circle,#c6a568 0 1px,transparent 2px);background-size:83px 97px,127px 139px;background-position:12px 18px,46px 62px;mask-image:linear-gradient(90deg,transparent 0%,#000 35%,#000 100%);animation:dustDrift 32s linear infinite}
+.hero-art:after{box-shadow:0 0 24px #c6a56810}
+.particles i{width:3px;height:3px;box-shadow:0 0 9px 2px #c6a56855;animation-duration:15s}
+.particles i:nth-child(2n){width:2px;height:2px;animation-duration:19s}
+.particles i:nth-child(7n){width:4px;height:4px;opacity:.2}
+@keyframes orbitDrift{0%,100%{transform:translateY(-50%) rotate(-8deg) scale(1)}50%{transform:translateY(-50%) rotate(5deg) scale(1.035)}}
+@keyframes orbitReverse{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(-360deg)}}
+@keyframes leafSway{0%,100%{transform:rotate(25deg) translateY(0)}50%{transform:rotate(19deg) translateY(-9px)}}
+@keyframes glowPulse{0%,100%{opacity:.55;scale:.88}50%{opacity:1;scale:1.12}}
+@keyframes dustDrift{from{background-position:12px 18px,46px 62px}to{background-position:95px -79px,173px -77px}}
+@media(max-width:960px){.hero-art{width:74%;opacity:.76}.hero-art-orbit{right:4%}.hero-art-orbit-secondary{right:12%}.hero-art-leaf{right:7%}}
+@media(max-width:640px){.hero-art{width:100%;opacity:.5}.hero-art-orbit{width:76vw;height:76vw;min-width:250px;min-height:250px;right:-14%;top:39%}.hero-art-orbit-secondary{width:58vw;height:58vw;min-width:190px;min-height:190px;right:-3%;top:39%}.hero-art-leaf{width:105px;height:190px;right:4%;top:22%;opacity:.65}.hero-art-glint{width:130px;height:130px;right:17%;top:39%}.hero-art-dust{opacity:.35;background-size:105px 121px,157px 169px}.particles{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.hero-art-orbit,.hero-art-leaf,.hero-art-glint,.hero-art-dust{animation:none!important;will-change:auto}}
