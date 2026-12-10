@@ -15,7 +15,7 @@ export const openingHours = [
 ];
 export const initialMessage = 'Olá! Conheci a MAISSON HAIR pelo site e gostaria de informações sobre os serviços e horários disponíveis.';
 export function whatsappUrl(message = initialMessage) {
-  return `https://wa.me/5511933251822?text=${encodeURIComponent(message)}`;
+  return `https://api.whatsapp.com/send/?phone=5511933251822&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
 }
 export function serviceWhatsappUrl(name: string) {
   return whatsappUrl(`Olá! Gostaria de agendar ${name}. Poderia me informar os horários disponíveis?`);
