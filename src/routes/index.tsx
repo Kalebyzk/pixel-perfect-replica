@@ -24,7 +24,7 @@ function WhatsAppIcon({ className = '' }: { className?: string }) {
 }
 
 function Booking({ children = 'Agendar pelo WhatsApp', message, secondary = false }: { children?: ReactNode; message?: string; secondary?: boolean }) {
-  return <Button asChild variant={secondary ? 'elegant' : 'gold'} className="booking-button"><a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>{children}<ArrowUpRight/></a></Button>;
+  return <Button asChild variant={secondary ? 'elegant' : 'gold'} className="booking-button"><a href={whatsappUrl(message)} target="_self"><WhatsAppIcon/>{children}<ArrowUpRight/></a></Button>;
 }
 
 function Heading({ eyebrow, title, subtitle, center = false }: { eyebrow: string; title: string; subtitle?: string; center?: boolean }) {
@@ -53,7 +53,7 @@ function Index() {
     <header className="site-header"><div className="header-inner">
       <a href="#inicio" aria-label="MAISSON HAIR — Início" className="header-logo"><img src={logo.url} alt="MAISSON HAIR"/></a>
       <nav aria-label="Navegação principal" className="desktop-nav">{navigation.map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
-      <Button asChild variant="elegant" className="header-booking"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>Agendar horário<ArrowUpRight/></a></Button>
+      <Button asChild variant="elegant" className="header-booking"><a href={whatsappUrl()} target="_self"><WhatsAppIcon/>Agendar horário<ArrowUpRight/></a></Button>
       <Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</Button>
     </div>{menuOpen && <nav id="mobile-menu" className="mobile-nav" aria-label="Navegação mobile">{navigation.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}<ChevronRight size={16}/></a>)}</nav>}</header>
 
@@ -61,24 +61,6 @@ function Index() {
       <section id="inicio" className="hero">
         <div className="hero-art" aria-hidden="true">
           <span className="hero-art-orbit"/>
-          <div className="hero-product">
-            <span className="product-backlight"/>
-            <div className="product-bottle">
-              <span className="product-cap"/>
-              <span className="product-neck"/>
-              <span className="product-shoulder"/>
-              <span className="product-front">
-                <span className="product-brand">MAISSON <i>HAIR</i></span>
-                <span className="product-rule"/>
-                <span className="product-name">SÉRUM<br/>NUTRITIVO</span>
-                <span className="product-description">ÓLEO CAPILAR</span>
-                <span className="product-seal">ESSENCE<br/>COLLECTION</span>
-                <span className="product-volume">60 ml</span>
-              </span>
-              <span className="product-reflection"/>
-            </div>
-            <span className="product-caption"><b>ESSENCE COLLECTION</b><small>RITUAL DE CUIDADO · MAISSON HAIR</small></span>
-          </div>
           <span className="hero-art-leaf"/>
         </div>
         <div className="hero-shade"/>
@@ -100,7 +82,7 @@ function Index() {
         <div className="about-copy"><Heading eyebrow="A ESSÊNCIA MAISSON HAIR" title="Beleza e cuidado em cada detalhe."/><div className="reveal"><p>A MAISSON HAIR acredita que cada cabelo merece atenção especial. Por isso, oferecemos cuidados capilares com dedicação, carinho e atenção às necessidades de cada cliente.</p><p>Nosso propósito é proporcionar uma experiência de cuidado e beleza, levando nossos serviços até você, no conforto da sua casa.</p><div className="about-values">{['Atendimento domiciliar', 'Cuidado personalizado', 'Atenção aos cabelos', 'Agendamento exclusivo'].map(value => <span key={value}><Check size={15}/>{value}</span>)}</div><a className="text-link" href="#atendimento">Conheça nosso atendimento<ArrowUpRight size={17}/></a></div></div>
       </div></section>
 
-      <section id="servicos" className="section services-section"><div className="container"><Heading eyebrow="UM CUIDADO PARA CADA NECESSIDADE" title="Nossos serviços" subtitle="Escolha o cuidado ideal para seus cabelos." center/><div className="services-grid">{services.map((service, i) => { const Icon = [Sparkles, Droplets, Leaf, ShieldCheck][i] ?? Sparkles; return <article className="service-card reveal" key={service.name}><div className="service-top"><Icon size={28} strokeWidth={1}/><span>0{i + 1}</span></div><h3>{service.name}</h3><p>{service.detail}</p><div className="service-price"><span>R$</span> {service.price}<small>,00</small></div><Button asChild variant="elegant" className="service-booking"><a href={serviceWhatsappUrl(service.name)} target="_blank" rel="noopener noreferrer">Agendar este serviço<ArrowUpRight/></a></Button></article>; })}</div><p className="service-footnote"><MapPin size={14}/>Atendimento domiciliar mediante agendamento. Consulte as condições de deslocamento.</p></div></section>
+      <section id="servicos" className="section services-section"><div className="container"><Heading eyebrow="UM CUIDADO PARA CADA NECESSIDADE" title="Nossos serviços" subtitle="Escolha o cuidado ideal para seus cabelos." center/><div className="services-grid">{services.map((service, i) => { const Icon = [Sparkles, Droplets, Leaf, ShieldCheck][i] ?? Sparkles; return <article className="service-card reveal" key={service.name}><div className="service-top"><Icon size={28} strokeWidth={1}/><span>0{i + 1}</span></div><h3>{service.name}</h3><p>{service.detail}</p><div className="service-price"><span>R$</span> {service.price}<small>,00</small></div><Button asChild variant="elegant" className="service-booking"><a href={serviceWhatsappUrl(service.name)} target="_self">Agendar este serviço<ArrowUpRight/></a></Button></article>; })}</div><p className="service-footnote"><MapPin size={14}/>Atendimento domiciliar mediante agendamento. Consulte as condições de deslocamento.</p></div></section>
 
       <section id="tratamentos" className="section treatment-section"><div className="container"><Heading eyebrow="CUIDADO COM PROPÓSITO" title="Entenda os tratamentos" subtitle="Cada etapa tem um papel no cuidado com seus fios."/><div className="treatment-grid">{[
         ['Hidratação', 'Cuidado voltado à reposição de água e à maciez dos fios.', Droplets],
@@ -122,7 +104,7 @@ function Index() {
       <section id="contato" className="section contact-section"><div className="container"><Heading eyebrow="VAMOS CONVERSAR" title="Vamos cuidar dos seus cabelos?" subtitle="Seu próximo momento de cuidado começa com uma mensagem. Entre em contato e agende seu atendimento." center/><div className="contact-main reveal"><Booking>Conversar pelo WhatsApp</Booking></div><div className="contact-details reveal"><div><MapPin size={21}/><strong>Cotia e Região — São Paulo</strong><span>Atendimento domiciliar mediante agendamento.</span></div><div><Instagram size={21}/><strong>Instagram</strong><span>Em breve, nosso perfil por aqui.</span></div></div></div></section>
     </main>
 
-    <footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><a href="#inicio"><img src={logo.url} alt="MAISSON HAIR" loading="lazy"/></a><p>Realçando a beleza natural<br/>dos seus cabelos.</p></div><div><span className="footer-label">EXPLORE</span><a href="#sobre">Sobre a MAISSON HAIR</a><a href="#servicos">Nossos serviços</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a></div><div><span className="footer-label">FALE CONOSCO</span><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={14}/></a><span>Instagram · Em breve</span><span>Cotia e Região — São Paulo</span></div><div><span className="footer-label">SEU MOMENTO DE CUIDADO</span><span>Segunda a sexta · 09h às 18h</span><span>Sábado e domingo · Fechado</span><p>Atendimento somente<br/>por agendamento.</p></div></div><div className="container footer-bottom"><span>© 2026 MAISSON HAIR. Todos os direitos reservados.</span><span>Cuidado. Beleza. Essência.</span></div></footer>
-    <a className="floating-whatsapp" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Agende seu horário pelo WhatsApp"><span>Agende seu horário</span><WhatsAppIcon/></a>
+    <footer className="site-footer"><div className="container footer-grid"><div className="footer-brand"><a href="#inicio"><img src={logo.url} alt="MAISSON HAIR" loading="lazy"/></a><p>Realçando a beleza natural<br/>dos seus cabelos.</p></div><div><span className="footer-label">EXPLORE</span><a href="#sobre">Sobre a MAISSON HAIR</a><a href="#servicos">Nossos serviços</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a></div><div><span className="footer-label">FALE CONOSCO</span><a href={whatsappUrl()} target="_self">WhatsApp <ArrowUpRight size={14}/></a><span>Instagram · Em breve</span><span>Cotia e Região — São Paulo</span></div><div><span className="footer-label">SEU MOMENTO DE CUIDADO</span><span>Segunda a sexta · 09h às 18h</span><span>Sábado e domingo · Fechado</span><p>Atendimento somente<br/>por agendamento.</p></div></div><div className="container footer-bottom"><span>© 2026 MAISSON HAIR. Todos os direitos reservados.</span><span>Cuidado. Beleza. Essência.</span></div></footer>
+    <a className="floating-whatsapp" href={whatsappUrl()} target="_self" aria-label="Agende seu horário pelo WhatsApp"><span>Agende seu horário</span><WhatsAppIcon/></a>
   </>;
 }
